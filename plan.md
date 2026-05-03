@@ -98,7 +98,7 @@ Potential additions later:
 * Config-first UX (decided): user sets variable values via `sdsync config ...`, then runs `sdsync` directly.
 * Runtime overrides (decided): all major config values can be overridden via CLI flags.
 * Source handling (decided): auto-detect SD card when possible, with a confirmation prompt before import.
-* Destination layout (decided): no source-folder mirroring; route files into `Images` and `Videos` folders under the import date.
+* Destination layout (decided): no source-folder mirroring; route files into `Images`, `Videos`, and `Raw` folders under the import date.
 * Progress reporting (decided): print live file-transfer progress during copy.
 * Automation mode (decided): add `--yes` to auto-confirm prompts while keeping safe behavior for ambiguous source selection.
 
@@ -117,7 +117,9 @@ Currently implemented behavior:
 * `sdsync` runs import using config and optional runtime overrides.
 * Auto-detects source candidates under `/Volumes` and prompts when needed.
 * Tracks imported files in `/.sdimport/state.json` on the source card.
-* Copies only new/changed image/video files into `dest/YYYY-MM-DD/Images` and `dest/YYYY-MM-DD/Videos`.
+* Copies only new/changed image/video files into `dest/YYYY-MM-DD/Images`, `dest/YYYY-MM-DD/Videos`, and raw files into `dest/YYYY-MM-DD/Raw`.
+* Adds `sdsync raw` interactive wizard for RAW batch queueing, staging next batch, and cleanup that deletes RAW files while preserving sidecars.
+* Adds sidecar archive/restore behavior and a wizard action to purge archived sidecars by age.
 * Shows transfer progress while copying (for example `Transferred 10/152 files`).
 * Shows a scan spinner while scanning source files.
 * Prints transfer metrics (size, copy time, average speed, total elapsed time).
