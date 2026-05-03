@@ -401,17 +401,17 @@ func runImport(args []string) error {
 
 	if !config.DryRun {
 		if hasPendingType(pending, mediaImage) {
-			if err := os.MkdirAll(filepath.Join(config.Dest, "Images", importDate), 0o755); err != nil {
+			if err := os.MkdirAll(filepath.Join(config.Dest, "images", importDate), 0o755); err != nil {
 				return fmt.Errorf("create image folder: %w", err)
 			}
 		}
 		if hasPendingType(pending, mediaVideo) {
-			if err := os.MkdirAll(filepath.Join(config.Dest, "Videos", importDate), 0o755); err != nil {
+			if err := os.MkdirAll(filepath.Join(config.Dest, "videos", importDate), 0o755); err != nil {
 				return fmt.Errorf("create video folder: %w", err)
 			}
 		}
 		if hasPendingType(pending, mediaRaw) {
-			if err := os.MkdirAll(filepath.Join(config.Dest, "Raw", importDate), 0o755); err != nil {
+			if err := os.MkdirAll(filepath.Join(config.Dest, "raw", importDate), 0o755); err != nil {
 				return fmt.Errorf("create raw folder: %w", err)
 			}
 		}
@@ -733,7 +733,7 @@ func runRawQueueWizard(reader *bufio.Reader, destRoot, workDir string) (RawWorkf
 		}
 	}
 
-	defaultRawDir := filepath.Join(destRoot, "Raw", strings.TrimSpace(importDate))
+	defaultRawDir := filepath.Join(destRoot, "raw", strings.TrimSpace(importDate))
 	rawDir, err := promptString(reader, "RAW archive directory", defaultRawDir)
 	if err != nil {
 		return RawWorkflowState{}, err
@@ -1028,7 +1028,7 @@ func listImportDates(destRoot string) ([]string, error) {
 		if _, err := time.Parse(defaultDateFolderFormat, name); err != nil {
 			continue
 		}
-		rawDir := filepath.Join(destRoot, "Raw", name)
+		rawDir := filepath.Join(destRoot, "raw", name)
 		if err := ensureDir(rawDir); err != nil {
 			continue
 		}
@@ -2093,12 +2093,12 @@ func buildMediaDestinationPath(destRoot, importDate, relPath string, mediaType M
 		name = "file"
 	}
 
-	dirName := "Images"
+	dirName := "images"
 	switch mediaType {
 	case mediaVideo:
-		dirName = "Videos"
+		dirName = "videos"
 	case mediaRaw:
-		dirName = "Raw"
+		dirName = "raw"
 	}
 	dir := filepath.Join(destRoot, dirName, importDate)
 
